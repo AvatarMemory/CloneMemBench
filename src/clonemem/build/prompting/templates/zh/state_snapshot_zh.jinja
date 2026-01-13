@@ -1,0 +1,13 @@
+状态快照：
+- 精力水平: {{ snapshot.energy_level }}/10
+- 压力水平: {{ snapshot.stress_level }}/10
+- 主导情绪: {{ snapshot.dominant_emotion }}
+- 情绪逻辑: {{ snapshot.emotional_logic }}
+- 当前关注点:
+{% for focus in snapshot.current_focus %}
+    - {{ focus }}
+{% endfor %}
+- 活跃成长弧线:
+{% for arc in snapshot.active_arcs_status %}
+    - [{{ arc.arc_id }}] 立场: {{ arc.current_stance }} | 表达方式: {{ arc.expression_style }}
+{% endfor %}

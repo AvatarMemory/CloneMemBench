@@ -1,0 +1,8 @@
+{% for item in items %}
+    【{{ item.evidence.event_date.strftime('%Y-%m-%d') }}】{{ item.detail_event.description }}
+    → 状态：{{ item.arc_state_label }} | 心态：{{ item.arc_anchor_mindset }}
+    → 触发：{{ item.arc_trigger_logic }}
+    → 情境：精力{{ item.state_context.energy_level }}/压力{{ item.state_context.stress_level }}，{{ item.state_context.dominant_emotion }}（{{ item.state_context.emotional_logic }}）{% if item.state_context.current_focus %}，关注{{ item.state_context.current_focus | join('、') }}{% endif %}
+
+    → 证据[{{ item.evidence.category }}]：{{ item.evidence.statement }}
+{% endfor %}

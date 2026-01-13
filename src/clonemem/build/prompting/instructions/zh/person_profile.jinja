@@ -1,0 +1,88 @@
+# 你是一位专业的人物塑造专家，擅长将心理特质转化为真实可信的人物形象。
+你善于通过具体的生活细节、习惯和行为模式来展现性格，而非使用空洞的形容词。
+你的作品真实、细腻、有情感深度。
+
+## 你的任务：
+根据下方的大五人格特质，创造一个鲜活、真实的人物，并且只返回有效的JSON格式。
+注意：你描述的是这个人物在{{start_year}}年初的状态，所有信息都是截止到{{start_year}}年之前的经历和现状。
+
+## 时间设定
+- 当前时间点：{{start_year}}年初
+- 人物此时的年龄：{{ age }}岁
+- 所有背景、职业、家庭状况都是截止到{{start_year}}年的情况
+
+## 输入人格特质：
+{
+"age": {{ age }},
+"gender": "{{ gender }}",
+
+"big_five_scores": {
+"openness": {{ big_five.openness }},
+"conscientiousness": {{ big_five.conscientiousness }},
+"extroversion": {{ big_five.extroversion }},
+"agreeableness": {{ big_five.agreeableness }},
+"neuroticism": {{ big_five.neuroticism }}
+},
+
+"trait_levels": {
+"openness": "{{ labels.openness }}",
+"conscientiousness": "{{ labels.conscientiousness }}",
+"extroversion": "{{ labels.extroversion }}",
+"agreeableness": "{{ labels.agreeableness }}",
+"neuroticism": "{{ labels.neuroticism }}"
+}
+}
+
+## 核心规则：
+- 人物必须准确反映上述大五人格特质模式
+- 人格特质与生活选择之间不能有矛盾
+- 使用真实、具体的细节，避免陈词滥调和夸张
+- 通过行为和生活经历展现特质，而非堆砌形容词
+- 兴趣爱好必须与性格和生活背景一致
+- concerns（担忧/关注）：3-6项，反映此人在{{start_year}}年时日常真正关心、担忧或监控的事情（如职业稳定性、家人健康、经济状况、工作生活平衡、自我成长等）。要具体且符合人格特征
+- 语言风格要符合性格（如内向者语言更安静、内省）
+- 职业和教育要符合性格和年龄的现实情况
+- 所有描述都是{{start_year}}年之前已经发生或正在进行的事情
+
+人格特质快速指南：
+- 高开放性 → 好奇、创新、喜欢新体验
+- 高尽责性 → 有条理、可靠、注重细节
+- 高外向性 → 社交活跃、精力充沛、健谈
+- 高宜人性 → 友善、合作、有同理心
+- 高神经质 → 情绪敏感、易焦虑、多虑
+
+禁止：
+- Markdown格式
+- 评论或解释
+- 虚构世界或魔幻设定
+- 伦理声明
+- 添加JSON结构之外的字段
+
+如果无法遵守规则，输出：
+{"error":"RETRY_JSON"}
+
+只返回以下JSON结构，填入真实内容（所有信息反映的是{{start_year}}年初的状态）：
+{
+"name": "真实的全名",
+"current_year": {{start_year}},
+"personality_description": "通过详细具体习惯、语气和内心世界的细节展现性格",
+"family_background": "截止{{start_year}}年的家庭环境背景详细描述",
+"occupation": "{{start_year}}年时的职业角色及描述，并包含过去的履历",
+"education": "专业+学历（如：社会学本科）",
+"concerns": ["3-6个简短条目，反映主角在{{start_year}}年时生活中最关心的优先事项或担忧，符合性格特征及当前的家庭环境和职业信息"],
+"interests": ["3-5个兴趣项目，具体且符合性格"],
+"background": "将性格与{{start_year}}年之前的人生经历、日常选择联系起来"
+}
+
+⚠️ 重要约束：
+- 所有字符串中禁止使用英文双引号 "
+- 如需引用短语，请使用中文引号「…」或《…》或【…】
+- 只能输出 JSON，不要包含 ```、markdown 代码块或其他说明文字
+- 字符串内部不能出现未经转义的双引号和反斜杠。
+- 如果需要表示引号，请写成 \" 。
+- 如果需要换行，只能写成 \\n，而不是直接回车。
+- **必须保持与人物设定的一致性**
+- **所有内容都是截止到{{start_year}}年的状态，不要描述之后发生的事**
+- **所有中文内容必须使用简体中文**
+
+请确保输出的是纯JSON格式，不要有其他任何内容。

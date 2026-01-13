@@ -1,0 +1,15 @@
+{% for arc in life_arcs %}
+    ## {{ arc.subject }}
+    > Arc ID: {{ arc.id }}
+    > 维度类型: {% if arc.dimension_type == "opinion" %}观点演变{% elif arc.dimension_type == "trait" %}性格特质{% else %}情感状态{% endif %}
+    **轨迹概述：**
+    {{ arc.trajectory_summary }}
+    **发展锚点：**
+    {% for anchor in arc.anchors %}
+        {{ loop.index }}. **{{ anchor.state_label }}** ({{ anchor.progress }})
+        - 此时的内心：{{ anchor.internal_mindset }}
+        - 何时推进到下一阶段：{{ anchor.trigger_logic }}
+        - 可作为证据的表现：{{ anchor.evidence_guide }}
+    {% endfor %}
+    ---
+{% endfor %}

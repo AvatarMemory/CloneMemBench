@@ -1,0 +1,229 @@
+{
+  "events": [
+    {
+      "event_id": "start_first_job",
+      "event_name": "开始第一份全职工作",
+      "event_name_en": "Start First Full-time Job",
+      "description": "大学毕业后进入职场，开始第一份正式工作",
+      "typical_age_range": [22, 25],
+      "haimson_label": "Career",
+      "category": "career_financial"
+    },
+    {
+      "event_id": "major_promotion",
+      "event_name": "获得重要晋升",
+      "event_name_en": "Major Promotion",
+      "description": "在职业生涯中获得显著的职位提升或加薪",
+      "typical_age_range": [28, 45],
+      "haimson_label": "Career",
+      "category": "career_financial"
+    },
+    {
+      "event_id": "involuntary_job_loss",
+      "event_name": "非自愿失业",
+      "event_name_en": "Involuntary Job Loss",
+      "description": "因裁员、公司倒闭等原因失去工作",
+      "typical_age_range": [25, 60],
+      "haimson_label": "Career",
+      "category": "career_financial"
+    },
+    {
+      "event_id": "start_business",
+      "event_name": "创业",
+      "event_name_en": "Start a Business",
+      "description": "创办自己的公司或成为自由职业者",
+      "typical_age_range": [28, 50],
+      "haimson_label": "Career",
+      "category": "career_financial"
+    },
+    {
+      "event_id": "career_peak",
+      "event_name": "达到事业顶峰",
+      "event_name_en": "Career Peak",
+      "description": "在职业生涯中达到最高职位或最大成就",
+      "typical_age_range": [45, 60],
+      "haimson_label": "Career",
+      "category": "career_financial"
+    },
+    {
+      "event_id": "retirement",
+      "event_name": "退休",
+      "event_name_en": "Retirement",
+      "description": "结束职业生涯，进入退休生活",
+      "typical_age_range": [60, 70],
+      "haimson_label": "Career",
+      "category": "career_financial"
+    },
+    {
+      "event_id": "financial_hardship",
+      "event_name": "经历财务困难",
+      "event_name_en": "Financial Hardship",
+      "description": "遭遇重大经济困难，如债务危机、破产等",
+      "typical_age_range": [25, 55],
+      "haimson_label": "Financial",
+      "category": "career_financial"
+    },
+    {
+      "event_id": "home_purchase",
+      "event_name": "购买房产",
+      "event_name_en": "Home Purchase",
+      "description": "购买第一套或重要的房产",
+      "typical_age_range": [28, 45],
+      "haimson_label": "Financial",
+      "category": "career_financial"
+    },
+    {
+      "event_id": "begin_serious_relationship",
+      "event_name": "开始重要恋情",
+      "event_name_en": "Begin Serious Relationship",
+      "description": "进入一段认真的、长期的恋爱关系",
+      "typical_age_range": [20, 40],
+      "haimson_label": "Relationships",
+      "category": "family_relationships"
+    },
+    {
+      "event_id": "marriage",
+      "event_name": "结婚",
+      "event_name_en": "Marriage",
+      "description": "与伴侣结婚",
+      "typical_age_range": [25, 35],
+      "haimson_label": "Relationships",
+      "category": "family_relationships"
+    },
+    {
+      "event_id": "divorce",
+      "event_name": "离婚",
+      "event_name_en": "Divorce",
+      "description": "与配偶离婚",
+      "typical_age_range": [30, 55],
+      "haimson_label": "Relationships",
+      "category": "family_relationships"
+    },
+    {
+      "event_id": "become_parent",
+      "event_name": "成为父母",
+      "event_name_en": "Become a Parent",
+      "description": "生育或收养第一个孩子",
+      "typical_age_range": [25, 40],
+      "haimson_label": "Family Relationships",
+      "category": "family_relationships"
+    },
+    {
+      "event_id": "empty_nest",
+      "event_name": "子女离家(空巢期)",
+      "event_name_en": "Empty Nest",
+      "description": "最后一个孩子离家独立，进入空巢期",
+      "typical_age_range": [45, 60],
+      "haimson_label": "Family Relationships",
+      "category": "family_relationships"
+    },
+    {
+      "event_id": "become_caregiver",
+      "event_name": "成为家庭照顾者",
+      "event_name_en": "Become a Caregiver",
+      "description": "开始照顾年迈的父母或生病的家人",
+      "typical_age_range": [35, 60],
+      "haimson_label": "Family Relationships",
+      "category": "family_relationships"
+    },
+    {
+      "event_id": "become_grandparent",
+      "event_name": "成为祖父母",
+      "event_name_en": "Become a Grandparent",
+      "description": "孙辈出生，成为祖父母",
+      "typical_age_range": [50, 70],
+      "haimson_label": "Family Relationships",
+      "category": "family_relationships"
+    },
+    {
+      "event_id": "death_of_spouse",
+      "event_name": "配偶去世",
+      "event_name_en": "Death of Spouse",
+      "description": "配偶因疾病或意外去世",
+      "typical_age_range": [50, 100],
+      "haimson_label": "Death",
+      "category": "family_relationships"
+    },
+    {
+      "event_id": "death_of_parent",
+      "event_name": "父母去世",
+      "event_name_en": "Death of Parent",
+      "description": "父亲或母亲去世",
+      "typical_age_range": [30, 65],
+      "haimson_label": "Death",
+      "category": "family_relationships"
+    },
+    {
+      "event_id": "move_out_parents_home",
+      "event_name": "搬离父母家",
+      "event_name_en": "Move Out of Parents' Home",
+      "description": "第一次离开父母，独立居住",
+      "typical_age_range": [18, 25],
+      "haimson_label": "Relocation",
+      "category": "family_relationships"
+    },
+    {
+      "event_id": "graduate_school",
+      "event_name": "研究生入学/毕业",
+      "event_name_en": "Graduate School",
+      "description": "进入或完成研究生学习",
+      "typical_age_range": [22, 30],
+      "haimson_label": "Education",
+      "category": "personal_growth_health"
+    },
+    {
+      "event_id": "belief_system_change",
+      "event_name": "形成新的政治/宗教信仰",
+      "event_name_en": "Belief System Change",
+      "description": "政治立场或宗教信仰发生重大转变",
+      "typical_age_range": [20, 40],
+      "haimson_label": "Identity",
+      "category": "personal_growth_health"
+    },
+    {
+      "event_id": "mental_health_struggle",
+      "event_name": "应对心理健康挑战",
+      "event_name_en": "Mental Health Struggle",
+      "description": "经历抑郁、焦虑等心理健康问题",
+      "typical_age_range": [18, 50],
+      "haimson_label": "Health",
+      "category": "personal_growth_health"
+    },
+    {
+      "event_id": "new_health_habit",
+      "event_name": "养成重要的新健康习惯",
+      "event_name_en": "New Health Habit",
+      "description": "开始系统的健身、戒烟、改变饮食等",
+      "typical_age_range": [30, 60],
+      "haimson_label": "Lifestyle Change",
+      "category": "personal_growth_health"
+    },
+    {
+      "event_id": "chronic_illness_diagnosis",
+      "event_name": "诊断出慢性病",
+      "event_name_en": "Chronic Illness Diagnosis",
+      "description": "被诊断出糖尿病、高血压、癌症等慢性疾病",
+      "typical_age_range": [40, 120],
+      "haimson_label": "Health",
+      "category": "personal_growth_health"
+    },
+    {
+      "event_id": "midlife_crisis",
+      "event_name": "应对中年危机",
+      "event_name_en": "Midlife Crisis",
+      "description": "经历中年危机，对人生意义和方向产生质疑",
+      "typical_age_range": [40, 55],
+      "haimson_label": "Identity",
+      "category": "personal_growth_health"
+    },
+    {
+      "event_id": "move_to_care_facility",
+      "event_name": "搬入养老机构",
+      "event_name_en": "Move to Care Facility",
+      "description": "因健康或生活需要，搬入养老院或护理机构",
+      "typical_age_range": [70, 120],
+      "haimson_label": "Relocation",
+      "category": "personal_growth_health"
+    }
+  ]
+}

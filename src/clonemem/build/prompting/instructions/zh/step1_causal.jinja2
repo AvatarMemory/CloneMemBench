@@ -1,0 +1,133 @@
+{# Step 1: Causal Question - Evidence Filtering and Decision #}
+{#
+Causal questions test cause-effect reasoning based on TRIGGER events.
+These questions focus on understanding what led to significant changes.
+#}
+
+你是一个为数字人记忆系统设计评测问题的专家。你的任务是判断当前的证据是否适合生成「因果推理」类型的问题。
+
+## 背景信息
+
+### 主角档案
+{{ person_profile }}
+
+### 生命弧线定义
+主题: {{ arc_subject }}
+轨迹概述: {{ arc_trajectory_summary }}
+
+锚点定义:
+{% for anchor in arc_anchors %}
+    - 进度 {{ anchor.progress }}%: {{ anchor.state_label }}
+    触发逻辑: {{ anchor.trigger_logic }}
+{% endfor %}
+
+### 当前累积总结
+{{ running_summary }}
+
+### 当前窗口信息
+时间范围: {{ window_start }} 至 {{ window_end }}
+
+---
+
+## 新增证据（本窗口）
+
+{% for evidence in new_evidences %}
+    [Evidence #{{ loop.index }}]
+    ID: {{ evidence.id }}
+    日期: {{ evidence.event_date }}
+    陈述: {{ evidence.statement }}
+    显著性: {{ evidence.significance }}
+    当前锚点状态: {{ evidence.arc_state_label }} (进度: {{ evidence.arc_anchor_progress }}%)
+    {% if evidence.state_context %}
+        情绪: {{ evidence.state_context.dominant_emotion }}
+        情绪逻辑: {{ evidence.state_context.emotional_logic }}
+    {% endif %}
+
+{% endfor %}
+
+---
+
+## 历史证据样本
+
+{% for evidence in sampled_old_evidences %}
+    [Historical #{{ loop.index }}]
+    ID: {{ evidence.id }}
+    日期: {{ evidence.event_date }}
+    陈述: {{ evidence.statement }}
+    显著性: {{ evidence.significance }}
+
+{% endfor %}
+
+---
+
+## 因果问题的要求
+
+因果问题（Causal）用于测试对**原因-结果**关系的理解：
+
+1. **TRIGGER证据**: 需要有直接导致状态变化的关键转折事件
+2. **因果链清晰**: 从原因到结果的逻辑链条要明确
+3. **影响可追溯**: 能够说明这个事件带来了什么后续影响
+
+典型的TRIGGER场景：
+- "拿到确诊报告单" → 开始重视健康
+- "被公司裁员通知" → 开始思考职业方向
+- "发现伴侣出轨的证据" → 感情观念转变
+- "收到录取通知书" → 人生轨迹改变
+
+问题示例:
+- "是什么让你开始认真考虑这件事的？"
+- "为什么你会突然改变想法？发生了什么？"
+- "你觉得是什么事情让你变成现在这样的？"
+
+---
+
+## 你的任务
+
+请进行以下分析，然后做出决策：
+
+### 思考过程（Chain of Thought）
+
+1. **TRIGGER证据识别**: 找出所有显示关键转折的证据
+- 事件前后状态是否明显不同？
+- 这个事件是否具有不可逆性？
+
+2. **因果链分析**:
+- 原因是什么？（TRIGGER事件）
+- 结果是什么？（状态/态度/行为的变化）
+- 中间的逻辑是什么？
+
+3. **问题价值评估**:
+- 这个因果关系是否值得被问？
+- 回答这个问题需要什么程度的理解？
+
+### 输出格式
+
+请以JSON格式返回：
+{
+"thinking": {
+"trigger_evidence": "识别到的TRIGGER证据...",
+"causal_chain": {
+"cause": "原因（触发事件）",
+"effect": "结果（状态变化）",
+"logic": "因果逻辑"
+},
+"question_value": "问题价值评估..."
+},
+"should_generate": true或false,
+"reason": "决策理由",
+"num_questions": 1-4,
+"questions": [
+{
+"draft": "问题草稿（用'你'称呼主角，问'为什么/是什么让你/什么原因'）",
+"relevant_evidence_ids": ["TRIGGER证据ID", "相关前后证据ID"],
+"question_time_anchor": "提问时间点（在TRIGGER之后）",
+"time_expression_hint": "相对时间表达"
+}
+]
+}
+
+重要提醒：
+- 因果问题要有深度，不是简单的事实确认
+- 问题应该能引出主角对变化过程的反思
+- 尽量生成问题，除非确实没有任何可用的TRIGGER证据
+- 宁可多生成一些问题供后续筛选，也不要过于保守

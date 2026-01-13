@@ -1,0 +1,21 @@
+Metadata-Version: 2.4
+Name: clonemem
+Version: 0.1.0
+Summary: CloneMem: Benchmarking Long-Term Memory for AI Clones
+License: Apache-2.0
+Requires-Python: >=3.9
+Description-Content-Type: text/markdown
+License-File: LICENSE
+Requires-Dist: python-dotenv>=1.0.1
+Requires-Dist: jinja2>=3.1.4
+Requires-Dist: numpy>=1.26.4
+Requires-Dist: pandas>=2.2.2
+Requires-Dist: pydantic>=2.11.7
+Requires-Dist: tiktoken>=0.9.0
+Requires-Dist: openai>=1.109.0
+Requires-Dist: neo4j>=5.28.2
+Requires-Dist: json_repair>=0.25.0
+Requires-Dist: click>=8.0.0
+Requires-Dist: pyyaml>=6.0
+Requires-Dist: tqdm>=4.65.0
+Dynamic: license-file

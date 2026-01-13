@@ -1,0 +1,9 @@
+{
+  "run_id": "demo_001__20260110_151533__a346e0af",
+  "total": {
+    "input_tokens": 7563349,
+    "completion_tokens": 1013297,
+    "total_tokens": 8576646
+  },
+  "num_events": 742
+}

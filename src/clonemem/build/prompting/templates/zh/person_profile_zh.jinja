@@ -1,0 +1,26 @@
+{% set past_k = past_k|default(3)|int %}
+【人物档案】
+姓名：{{ person.name }}；年龄：{{ person.age }}；性别：{{ person.gender }}
+职业：{{ person.occupation }}；教育：{{ person.education }}
+人格（大五）：{{ big_five_desc }}
+人格一句话：{{ person.personality_description }}
+家庭：{{ person.family_background }}
+关注：{{ person.concerns | join("、") if person.concerns else "无" }}
+兴趣：{{ person.interests | join("、") if person.interests else "无" }}
+背景：{{ person.background }}
+
+【核心社交关系（仅可用这些具体人物名；否则用「朋友/同事/邻居」泛称）】
+{% if relations and relations|length > 0 -%}
+    {% for r in relations -%}
+        - {{ r.name }}｜关系：{{ r.relationship_type }}｜状态：{{ r.status }}｜亲密度：{{ r.closeness_score }}/10
+        描述：{{ r.description }}
+        近期互动（最多{{ past_k }}条）:
+        {%- if r.past_interactions and r.past_interactions|length > 0 -%}
+            {{ r.past_interactions[:past_k] | join("；") }}
+        {%- else -%}
+            无
+        {%- endif -%}
+    {% endfor -%}
+{% else -%}
+    - 无明确已命名关系（只能使用泛称人物）
+{% endif %}

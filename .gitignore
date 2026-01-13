@@ -1,0 +1,13 @@
+*.pyc
+.env
+*.py[cod]
+data/artifacts/**
+!data/artifacts/.gitkeep
+.idea/
+/*.egg-info/
+/build/
+/dist/
+/__pycache__/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/

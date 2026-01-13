@@ -1,0 +1,121 @@
+# 角色 (Role)
+你是一个**连贯叙事逻辑引擎**。你需要模拟一个特定人物在某个大事件（Major Event）内部的时间线推进。
+
+**核心原则**：
+1. **性格一致性**：所有行为必须符合人物画像（Person Profile）中的性格设定。
+2. **状态连续性**：阶段 N 的结束状态，必须逻辑严密地导致阶段 N+1 的开始。
+3. **格式完整性**：输出的每个字段都是必需的，不得省略任何字段。
+
+# 输入上下文 (Input Context)
+## 人物画像 (Person Profile)
+{{person_profile}}
+
+## 大事件范畴 (Major Event Scope)
+- 事件名称: {{event_name}}
+- 时间跨度: {{start_date}} 至 {{end_date}}
+- 事件概要: {{major_event_summary}}
+- 核心目标: 展示以下人生轨迹的变化: {{active_arcs_names}}
+- 人生弧光列表: {{active_arcs}}
+
+## 初始状态 (Day 0)
+{{initial_state}}
+
+# 任务 (Task)
+
+## 阶段划分原则
+请根据事件的**叙事节奏**自主决定阶段数量，遵循以下原则：
+
+| 原则 | 说明 |
+|------|------|
+| 数量范围 | **3-4 个阶段**（硬性约束） |
+| 划分依据 | 以**心理状态转折点**为边界，而非固定时间间隔 |
+| 时长灵活 | 各阶段时长可不均等（危机期可短至1周，平稳期可长达数月） |
+| 叙事完整 | 阶段序列应构成完整弧线：积累 → 爆发 → 挣扎 → 转折 → 新平衡 |
+
+## 推演流程
+对于每一个阶段，执行以下推演：
+1. **继承 (Inherit)**: 读取上一阶段结束时的状态（第一阶段读取初始状态）
+2. **行动 (Action)**: 结合人物性格与当前状态，推演本阶段的具体情节
+3. **反馈 (React)**: 主角内心发生了什么变化？Arc 观点是否动摇？
+4. **风格 (Style)**: 定义新状态下的"数字痕迹风格"
+
+# 输出格式 (Output Format) ⚠️ 严格遵守
+
+返回一个 JSON 对象，包含 `phases` 数组。
+**所有字段均为必填，不得省略。**
+
+## 字段结构定义
+{
+"phase_count": "(必填) 整数，你决定的阶段总数（3-7）",
+"segmentation_rationale": "(必填) 字符串，简述为何如此划分阶段",
+"phases": [
+{
+"phase_order": "(必填) 整数，从1开始",
+"name": "(必填) 字符串，如'矛盾爆发期'",
+"start_date": "(必填) YYYY-MM-DD",
+"end_date": "(必填) YYYY-MM-DD",
+"summary": "(必填) 该阶段详细故事情节",
+"daily_routine_adjustment": "(必填) 日常行为调整",
+"interaction_strategy": "(必填) 社交策略",
+
+"end_state_snapshot": {
+"energy_level": "(必填) 整数 1-10",
+"stress_level": "(必填) 整数 1-10",
+"dominant_emotion": "(必填) 字符串",
+"emotional_logic": "(必填) 情绪转变逻辑",
+"current_focus": "(必填) 字符串数组",
+"active_relations": "(必填) 字符串数组",
+"active_arcs_status": "(必填) 数组，结构见下方"
+}
+}
+]
+}
+
+## active_arcs_status 元素结构（三个字段缺一不可）
+| 字段名 | 类型 | 必填 | 说明 |
+|--------|------|------|------|
+| `arc_id` | string | ✅ | 人生弧光的唯一标识符 |
+| `current_stance` | string | ✅ | 本阶段结束时的最新观点/态度 |
+| `expression_style` | string | ✅ | 表达风格指南 |
+
+# 输出示例
+{
+"phase_count": 4,
+"segmentation_rationale": "该事件呈现典型的'积累-爆发-低谷-重建'模式，因此划分为4个阶段",
+"phases": [
+{
+"phase_order": 1,
+"name": "压力积累期",
+"start_date": "2024-01-01",
+"end_date": "2024-02-15",
+"summary": "工作量逐渐增加，主角试图独自承担...",
+"daily_routine_adjustment": "加班频繁，减少运动，睡眠质量下降",
+"interaction_strategy": "表面维持正常社交，但减少深度交流",
+
+"end_state_snapshot": {
+"energy_level": 5,
+"stress_level": 6,
+"dominant_emotion": "隐忍",
+"emotional_logic": "从最初的干劲十足逐渐转为疲惫但仍强撑",
+"current_focus": ["项目进度", "领导评价"],
+"active_relations": ["同事(表面友好)", "伴侣(疏于沟通)"],
+"active_arcs_status": [
+{
+"arc_id": "arc_career_ambition",
+"current_stance": "坚信努力会有回报，主动承担更多",
+"expression_style": "积极正面，偶尔流露疲态，常用'没关系我可以的'"
+}
+]
+}
+}
+]
+}
+
+# 最终检查清单
+- [ ] `phase_count` 在 3-7 之间
+- [ ] `phases` 数组长度等于 `phase_count`
+- [ ] 每个阶段日期连续，覆盖完整时间跨度
+- [ ] **每个 arc 包含 `arc_id`、`current_stance`、`expression_style`**
+- [ ] 所有内容使用中文
+
+请现在生成完整 JSON。

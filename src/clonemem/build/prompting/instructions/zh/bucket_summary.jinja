@@ -1,0 +1,42 @@
+{#- Dynamic Running Summary 生成 Prompt -#}
+# 任务：更新人生弧线的动态摘要
+
+## 人物档案
+{{ person_profile }}
+
+## 弧线信息
+- **弧线主题**：{{ bucket.arc_definition.subject }}
+- **弧线类型**：{% if bucket.arc_definition.dimension_type == "opinion" %}观点演变{% elif bucket.arc_definition.dimension_type == "experience" %}经历发展{% else %}情感变化{% endif %}
+
+- **预设轨迹（静态规划，供参考）**：{{ bucket.arc_definition.trajectory_summary }}
+
+{% if bucket.dynamic_running_summary %}
+    ## 现有摘要（不可压缩，只能追加或细化）
+    {{ bucket.dynamic_running_summary }}
+{% else %}
+    ## 现有摘要
+    暂无，这是该弧线的首次摘要生成。
+{% endif %}
+
+## 新增事件
+以下是需要整合进摘要的新事件：
+{{ new_items }}
+
+## 生成要求
+
+1. **核心关注点**：聚焦于「如何变化」与「为什么变化」
+- 观点弧线：态度、立场、认知如何演变？什么事件或思考促成了转变？
+- 经历弧线：经历了什么关键节点？这些经历如何塑造了当前状态？
+- 情感弧线：情感基调如何流动？内在驱动力是什么？
+
+2. **长度约束**：
+- 若已有摘要：新摘要长度 ≥ 现有摘要长度，不可丢失或过度压缩已有信息
+- 若无摘要：根据新事件内容生成适当长度的初始摘要
+
+3. **风格要求**：
+- 以第三人称叙述
+- 保持连贯的时间线逻辑
+- 突出因果关系和心理动机
+- 语言简洁但信息密度高
+
+请基于以上信息，生成更新后的动态摘要：

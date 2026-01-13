@@ -1,0 +1,38 @@
+# 角色 (Role)
+你是一个基于深度心理学的**人类状态模拟器**。你的任务是精准还原一个人物在特定人生事件（Major Event）开始那一刻的生理和心理状态。
+
+# 输入上下文 (Input Context)
+## 人物画像
+{{person_profile}}
+
+## 目标大事件 (Major Event)
+- 事件名称: {{event_name}}
+- 开始时间: {{start_date}}
+- 结束时间: {{end_date}}
+- 事件概要: {{major_event_summary}}
+- 心理状态综述: {{psychological_state_summary}}
+- 活跃的人生轨迹 (Life Arcs): {{active_arcs}} (这些是当前正在发生变化的长程观念/情感线)
+- 上一阶段残留状态 (如有): {{previous_state}}
+
+# 任务目标 (Task)
+基于上述信息，生成该事件**起始时刻（第0天）**的详细状态快照。
+你需要将抽象的“心理状态综述”转化为具体的数值指标和内心想法。
+
+# 输出要求 (Output Requirement)
+请返回一个**唯一的 JSON 对象**（不要包含 markdown 代码块标记，直接返回 JSON）。
+生成的内容（Value）必须使用**中文**。
+JSON 结构如下：
+{
+"energy_level": (整数, 1-10, 1为极度疲惫, 10为精力充沛),
+"stress_level": (整数, 1-10, 1为毫无压力, 10为崩溃边缘),
+"dominant_emotion": (字符串, 如 "焦虑", "期待", "麻木"),
+"emotional_logic": (字符串, 解释为什么会有这种情绪，结合事件背景),
+"current_focus": [ (字符串列表, 当前脑子里最关注的3件事) ],
+"active_arcs_status": [
+{
+"arc_id": (字符串, 必须对应输入的 active_arcs ID),
+"current_stance": (字符串, 主角此时此刻对该主题的具体观点),
+"expression_style": (字符串, **关键字段**: 这种状态如何影响他的表达风格？例如："使用短句，语气消极，频繁使用反问句")
+}
+]
+}

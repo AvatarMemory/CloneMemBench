@@ -1,0 +1,47 @@
+{
+  "PersonGenerator": {
+    "input_tokens": 1459,
+    "completion_tokens": 2006,
+    "total_tokens": 3465
+  },
+  "SocialRelationExtractor": {
+    "input_tokens": 3727,
+    "completion_tokens": 2398,
+    "total_tokens": 6125
+  },
+  "PredefinedEventSelector": {
+    "input_tokens": 6187,
+    "completion_tokens": 795,
+    "total_tokens": 6982
+  },
+  "FreeEventGenerator": {
+    "input_tokens": 5634,
+    "completion_tokens": 491,
+    "total_tokens": 6125
+  },
+  "LifeArcGenerator": {
+    "input_tokens": 6601,
+    "completion_tokens": 6674,
+    "total_tokens": 13275
+  },
+  "MajorEventGenerator": {
+    "input_tokens": 14411,
+    "completion_tokens": 15991,
+    "total_tokens": 30402
+  },
+  "PhaseGenerator": {
+    "input_tokens": 146677,
+    "completion_tokens": 80379,
+    "total_tokens": 227056
+  },
+  "DetailEventGenerator": {
+    "input_tokens": 354996,
+    "completion_tokens": 119961,
+    "total_tokens": 474957
+  },
+  "MediaGenerator": {
+    "input_tokens": 7023657,
+    "completion_tokens": 784602,
+    "total_tokens": 7808259
+  }
+}

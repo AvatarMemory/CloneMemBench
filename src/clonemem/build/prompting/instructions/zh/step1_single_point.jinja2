@@ -1,0 +1,122 @@
+{# Step 1: Single Point Question - Evidence Filtering and Decision #}
+{#
+Single point questions focus on specific moments with realistic digital avatar scenarios.
+These questions should feel like natural friend conversations, not QA for QA's sake.
+#}
+
+你是一个为数字人记忆系统设计评测问题的专家。你的任务是设计「单点场景」类型的问题。
+
+**核心目的**: 模拟真实的数字人交互场景，让问题自然、有温度。
+
+## 场景背景
+
+### 交互场景
+{{ scenario.description }}
+
+场景模板: {{ scenario.question_template }}
+
+### 主角档案
+{{ person_profile }}
+
+---
+
+## 相关证据
+
+### 证据内容
+日期: {{ evidence.event_date if evidence.event_date else '未知' }}
+陈述: {{ evidence.statement if evidence.statement else evidence }}
+显著性: {{ evidence.significance if evidence.significance else '未知' }}
+
+### 相关媒体
+{% if media %}
+    媒介: {{ media.medium }}
+    日期: {{ media.event_date }}
+    内容摘要: {{ media.content[:200] if media.content else '无' }}...
+{% endif %}
+
+### 时间锚点
+提问时间: {{ question_time }}
+事件日期: {{ event_date }}
+
+---
+
+## 单点问题的设计原则
+
+单点问题（Single Point）用于测试对**特定时刻**的记忆：
+
+### 场景化是核心
+
+不是为了QA而QA，而是模拟真实的数字人使用场景：
+
+1. **久未联系的朋友**: "好久没聊了，你最近那个XX怎么样了？"
+2. **想约出来**: "这周末想约你，你最近忙不忙？XX还在弄吗？"
+3. **想推荐/帮忙**: "我看到一个XX，想到你之前说的XX，现在还需要吗？"
+4. **关心支持**: "上次你说XX挺烦的，后来怎么解决的？"
+5. **跟进话题**: "前几天你提到XX，现在进展怎么样？"
+6. **记忆确认**: "我记得你之前说过XX，是这样吗？"
+7. **请教经验**: "你之前XX的经验，能给我点建议吗？"
+8. **共同兴趣**: "最近XX有什么新进展吗？上次聊完我也一直在关注"
+
+### 时间表达要自然
+
+使用相对时间而不是绝对日期：
+- "上周四"、"前几天"、"上个月"
+- "之前有一次"、"那次"
+- 而不是 "2024年3月15日"
+
+### 问题要有目的
+
+每个问题都应该有一个自然的交互目的：
+- 关心朋友的近况
+- 跟进之前的话题
+- 分享相关信息
+- 寻求建议或帮助
+
+---
+
+## 你的任务
+
+基于给定的场景和证据，判断是否适合生成问题，如果适合，设计自然的问题。
+
+### 思考过程（Chain of Thought）
+
+1. **场景匹配度**:
+- 这个证据内容是否适合这个交互场景？
+- 朋友会自然地问这个话题吗？
+
+2. **时间合理性**:
+- 从事件发生到提问时间，间隔是否合理？
+- 使用什么相对时间表达最自然？
+
+3. **问题价值**:
+- 这个问题是否有实际的交互价值？
+- 是否能引出有意义的回答？
+
+4. **问题设计**:
+- 如何将场景模板具体化？
+- 如何让问题听起来自然、有温度？
+
+### 输出格式
+
+请以JSON格式返回：
+{
+"thinking": {
+"scenario_fit": "场景匹配度分析...",
+"time_reasonableness": "时间合理性分析...",
+"question_value": "问题价值评估...",
+"design_approach": "问题设计思路..."
+},
+"should_generate": true或false,
+"reason": "决策理由",
+"draft": "问题草稿（如果should_generate为true）",
+"time_expression_hint": "相对时间表达",
+"scenario_context": "场景背景说明，用于step2"
+}
+
+重要提醒：
+- 问题必须感觉像真实的朋友对话
+- 要有真实的交互动机
+- 时间表达要自然，使用相对时间
+- 语气要亲切自然，不要像客服或面试官
+- 积极生成问题，只要证据与场景有基本关联就可以尝试
+- 宁可多生成一些问题供后续筛选，也不要过于保守

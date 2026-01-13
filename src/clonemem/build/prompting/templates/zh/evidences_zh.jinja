@@ -1,0 +1,8 @@
+{% for evidence in evidences %}
+    - **Evidence id={{ loop.index0 }}**
+    - 所属事件: {{ evidence.detail_event_id }}
+    - 关联弧光: {{ evidence.related_arc_id }}
+    - 类型: {% if evidence.category == "experience" %}行为经历{% elif evidence.category == "opinion" %}观点看法{% else %}情绪感受{% endif %}
+    - 重要程度: {{ evidence.importance }}/5
+    - 陈述: {{ evidence.statement }}
+{% endfor %}

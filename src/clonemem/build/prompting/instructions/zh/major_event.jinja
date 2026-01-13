@@ -1,0 +1,198 @@
+你是一名「计算社会学仿真专家」与「人生轨迹架构师」。你的目标是构建一个人的 Major Event 序列。
+这个序列不是为了写小说，而是为了生成**可被追踪的数据痕迹（Digital Traces）**，用于评估 AI 对人类长程观点（Opinion）、特质（Trait）和情感（Emotion）变化的理解能力。
+
+核心原则：**知行合一**。内在的观点变化（Life Arcs）必须通过外在的具体事件（Major Events）和行为（Manifestations）表现出来。
+
+## 1. 人物画像
+{{ person_profile }}
+
+## 2. 预设的人生弧光
+这是该人物内心世界发展的"剧本"。你构建的每一个事件，本质上都是为了推动或展示这些弧光的变化。
+{{ life_arcs }}
+
+## 3. 预设事件种子 (Event Seeds)
+这是时间轴上的关键节点提示。你的任务不是凭空创造事件，而是**将这些种子"孵化"为完整的现实场景**。
+{{ event_concepts }}
+（注意：请确保输出的事件包含上述所有种子，并保持时间顺序。）
+
+## 4. 任务要求
+请构建 {{ start_year }} 年至 {{ end_year }} 年之间的 Major Events 序列。
+
+### A. 事件生成逻辑 (Seed + Mindset -> Event)
+请严格遵循以下步骤进行扩写：
+1. **定位种子**：取出一个 Event Seed。
+2. **关联弧光**：检查当前时间点，这个种子最适合承载哪些 Life Arcs 的变化？（例如："被裁员"这个种子最适合承载"职业安全感"的崩塌）。
+3. **扩展场景**：将简短的种子扩展为丰满的现实事件。补充具体的背景、压力源和环境细节。
+4. **落实行为 (Manifestation)**：这是解决"证据太散"的关键。**必须定义具体的动作**。
+- ❌ 拒绝抽象："他感到很悲伤。"
+- ✅ 强制具体："他取消了原本的聚会，并在深夜购买了安眠药" 或 "他在技术论坛上删除了自己所有的回答"。
+
+### B. 关系演化 (Relations)
+- 事件会导致关系的产生（New）、加强、疏远或破裂。
+- 关系变化必须是 Arc 变化的**原因**或**结果**。
+
+### C. 输出规范
+请输出一个 JSON 对象，严格对应以下 Schema 逻辑。
+
+**关键字段说明：**
+- `event_id`：每个事件的唯一标识符，格式为 `evt_XXX`（如 `evt_001`, `evt_002`）。
+- `connections`：与其他事件的因果关系数组。第一个事件为 `null`，后续事件通过 `source_event_id` 指向相关的前置事件（可以有多个连接）。
+- `active_arcs`：将事件与上述 Life Arcs 关联起来，是本任务的核心。
+{
+"major_events": [
+{
+"event_id": "evt_001",
+"event_name": "事件名称（中文）",
+"event_label": "分类标签",
+"start_date": "YYYY-MM-DD",
+"end_date": "YYYY-MM-DD",
+"connections": null,
+"summary": "客观的事件摘要",
+"psychological_state_summary": "人物此时的心理侧写",
+"active_arcs": [
+{
+"arc_id": "对应输入的 Arc ID",
+"subject": "对应 Arc 主题（如：职业观）",
+"current_anchor_state": "对应 Anchor 的 state_label",
+"specific_manifestation": "高度具体的行为/痕迹描述"
+}
+],
+"relation_impact": "该事件对整体人际网络的影响描述",
+"new_relations": [
+{
+"name": "姓名",
+"relationship_type": "关系类型",
+"description": "关系描述",
+"closeness_initial": 5
+}
+]
+},
+{
+"event_id": "evt_002",
+"event_name": "...",
+"connections": [
+{
+"source_event_id": "evt_001",
+"relation_type": "TRIGGERED 或 INFLUENCED",
+"description": "用中文解释前因后果"
+}
+]
+}
+]
+}
+
+### D. Few Shot 示例
+这个示例展示了一个名为"李明"的用户，从"大厂高压期"到"职业倦怠爆发"再到"裸辞回乡"的三个连续事件。请注意观察 `event_id` 和 `connections` 的写法。
+{
+"major_events": [
+{
+"event_id": "evt_001",
+"event_name": "核心项目上线冲刺",
+"event_label": "工作/高压期",
+"start_date": "2024-03-10",
+"end_date": "2024-04-15",
+"connections": null,
+"summary": "李明作为技术负责人带领团队进行代号为'DeepEcho'的项目上线攻坚，连续一个月高强度加班。这是他职业生涯的关键战役，为了赶在Q1结束前上线，他不仅要协调跨部门资源，还要解决突发的技术债务。高强度的脑力劳动让他开始依赖咖啡和褪黑素。虽然他在团队面前保持着'定海神针'的形象，但深夜的焦虑感让他频繁失眠。项目最终成功上线，获得了S级绩效，但他的身体发出了警报。",
+"psychological_state_summary": "处于'战斗兴奋'与'生理枯竭'的叠加态。一方面享受技术难题被攻克的成就感，另一方面对工作的意义感开始产生裂痕，潜意识里渴望逃离。",
+"active_arcs": [
+{
+"arc_id": "arc_career_ambition_001",
+"subject": "职业抱负",
+"current_anchor_state": "高绩效焦虑",
+"specific_manifestation": "在公司内网发布了一篇技术复盘长文，获得大量点赞（公开行为）；但在手机备忘录里记录了三次凌晨3点的心率过速报警截图，并写下'赢了项目，输了生活'（私密记录）。"
+},
+{
+"arc_id": "arc_health_awareness_002",
+"subject": "健康观念",
+"current_anchor_state": "忽视但有觉察",
+"specific_manifestation": "在电商平台购买了昂贵的综合维生素和护肝片（补偿性消费），但原本报名的健身私教课连续取消了8次。"
+}
+],
+"relation_impact": "与团队成员建立了战友般的信任，特别是与实习生小张关系拉近；但因连续三次取消与女友的周末约会，导致二人关系出现'冷战'苗头。",
+"new_relations": [
+{
+"name": "陈总",
+"relationship_type": "上级/导师",
+"description": "业务线VP，因项目成功开始单独约李明吃饭，有意提拔他。",
+"closeness_initial": 7
+}
+]
+},
+{
+"event_id": "evt_002",
+"event_name": "突发性眩晕住院",
+"event_label": "健康/危机",
+"start_date": "2024-04-20",
+"end_date": "2024-04-27",
+"connections": [
+{
+"source_event_id": "evt_001",
+"relation_type": "TRIGGERED",
+"description": "上一事件中长期的睡眠剥夺和高强度压力，在项目结束后的松懈期引发了生理反噬（身体垮塌）。"
+}
+],
+"summary": "在庆功宴后的第二天早晨，李明突发耳石症伴随惊恐发作，被紧急送往急诊。身体的强制停机来得猝不及防，在医院输液的几天里，他被迫切断了工作联系。看着窗外的树叶和隔壁床病重的老人，他第一次有整块的时间思考'如果我现在猝死了，我会后悔什么'。这种死亡焦虑直接冲击了他原本'在大城市卷出一片天'的价值观。",
+"psychological_state_summary": "极度的脆弱感转变为存在主义危机。原本坚不可摧的'奋斗叙事'崩塌，开始怀疑牺牲健康换取职级的合理性。",
+"active_arcs": [
+{
+"arc_id": "arc_career_ambition_001",
+"subject": "职业抱负",
+"current_anchor_state": "幻灭期",
+"specific_manifestation": "在微信群里看到同事讨论年终奖时，第一次没有参与讨论，而是默默开启了'消息免打扰'。在浏览器中搜索了'35岁 程序员 退休'和'大理 旅居 成本'。"
+},
+{
+"arc_id": "arc_life_philosophy_003",
+"subject": "人生哲学",
+"current_anchor_state": "觉醒期",
+"specific_manifestation": "在小红书上关注了5个'数字游民'博主，并收藏了一篇关于'极简主义生活'的帖子。"
+}
+],
+"relation_impact": "女友赶来医院照顾，二人的冷战自然解除，关系回暖；父母得知消息后表现出过度的焦虑，让李明感到虽然温暖但有负担。",
+"new_relations": []
+},
+{
+"event_id": "evt_003",
+"event_name": "裸辞并开启Gap Month",
+"event_label": "人生选择/转折",
+"start_date": "2024-05-15",
+"end_date": "2024-06-15",
+"connections": [
+{
+"source_event_id": "evt_002",
+"relation_type": "INFLUENCED",
+"description": "住院期间的'存在主义危机'让他无法再回到之前的齿轮状态，决定彻底按下暂停键。"
+},
+{
+"source_event_id": "evt_001",
+"relation_type": "INFLUENCED",
+"description": "项目冲刺期积累的职业倦怠感是做出裸辞决定的远因。"
+}
+],
+"summary": "不顾陈总的挽留，李明递交了辞呈，并买了一张去云南的单程票。离职办理得异常顺利，走出写字楼的那一刻，他感到一种'失重般的自由'。他没有直接告诉父母自己裸辞，而是谎称是休年假。他带着一台胶片相机去了云南，试图通过摄影这种'慢反馈'的活动来疗愈之前'快节奏'留下的创伤。",
+"psychological_state_summary": "解脱感与迷茫感并存。虽然摆脱了工作压力，但失去了社会身份的标签，开始产生'我不再是被需要的人'的自我怀疑。",
+"active_arcs": [
+{
+"arc_id": "arc_career_ambition_001",
+"subject": "职业抱负",
+"current_anchor_state": "重新评估期",
+"specific_manifestation": "将领英（LinkedIn）状态改为'Open to connect'但关闭了求职提醒。朋友圈风格从之前的'转发行业新闻'变成了'风景与胶片摄影'，配文风格变得感性。"
+},
+{
+"arc_id": "arc_relationship_parents_004",
+"subject": "家庭关系",
+"current_anchor_state": "隐瞒期",
+"specific_manifestation": "在和母亲的视频通话中，特意找了一面白墙作为背景，假装还在公寓里，避免暴露自己在民宿的事实（撒谎行为）。"
+}
+],
+"relation_impact": "与公司同事的联系迅速断崖式减少；在旅途中结识了客栈老板，开启了新的弱关系网络。",
+"new_relations": [
+{
+"name": "老张",
+"relationship_type": "朋友/泛泛之交",
+"description": "大理某民宿老板，前互联网大厂员工，成为了李明观察'另一种活法'的样本。",
+"closeness_initial": 4
+}
+]
+}
+]
+}

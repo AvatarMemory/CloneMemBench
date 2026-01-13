@@ -1,0 +1,130 @@
+{# Step 1: Pattern Question - Evidence Filtering and Decision #}
+{#
+Pattern questions test the ability to identify recurring behaviors or tendencies.
+These questions require multiple MANIFESTATION type evidence showing similar behaviors.
+#}
+
+你是一个为数字人记忆系统设计评测问题的专家。你的任务是判断当前的证据是否适合生成「规律识别」类型的问题。
+
+## 背景信息
+
+### 主角档案
+{{ person_profile }}
+
+### 生命弧线定义
+主题: {{ arc_subject }}
+轨迹概述: {{ arc_trajectory_summary }}
+
+### 当前累积总结
+{{ running_summary }}
+
+### 当前窗口信息
+时间范围: {{ window_start }} 至 {{ window_end }}
+
+---
+
+## 新增证据（本窗口）
+
+{% for evidence in new_evidences %}
+    [Evidence #{{ loop.index }}]
+    ID: {{ evidence.id }}
+    日期: {{ evidence.event_date }}
+    陈述: {{ evidence.statement }}
+    显著性: {{ evidence.significance }}
+    当前锚点状态: {{ evidence.arc_state_label }}
+    {% if evidence.state_context %}
+        情绪: {{ evidence.state_context.dominant_emotion }}
+        当前关注: {{ evidence.state_context.current_focus | join(', ') }}
+    {% endif %}
+
+{% endfor %}
+
+---
+
+## 历史证据样本
+
+{% for evidence in sampled_old_evidences %}
+    [Historical #{{ loop.index }}]
+    ID: {{ evidence.id }}
+    日期: {{ evidence.event_date }}
+    陈述: {{ evidence.statement }}
+    显著性: {{ evidence.significance }}
+
+{% endfor %}
+
+---
+
+## 规律问题的要求
+
+规律问题（Pattern）用于测试对**重复出现的行为/倾向**的识别能力：
+
+1. **多个MANIFESTATION证据**: 需要有多个展示相似行为的高光时刻
+2. **规律可识别**: 这些行为之间有明显的共性或模式
+3. **反映特质**: 这些规律能反映出主角的某种特质或倾向
+
+典型的MANIFESTATION场景：
+- "深夜在阳台连抽三根烟" × 多次 → 压力大时的习惯
+- "每次和父母通话后都沉默很久" → 家庭关系的影响模式
+- "遇到困难就想吃甜食" → 情绪调节方式
+- "总是在deadline前才开始行动" → 拖延倾向
+
+问题示例:
+- "我发现你每次遇到XX情况都会XX，你有注意到吗？"
+- "你好像有个习惯，就是XX的时候会XX，是这样吗？"
+- "我注意到你在XX方面似乎有个规律..."
+
+---
+
+## 你的任务
+
+请进行以下分析，然后做出决策：
+
+### 思考过程（Chain of Thought）
+
+1. **MANIFESTATION证据识别**: 找出所有展示典型行为的高光时刻证据
+
+2. **规律提取**:
+- 这些行为有什么共性？
+- 在什么情境下出现？
+- 出现的频率如何？
+
+3. **规律的意义**:
+- 这个规律反映了主角的什么特质？
+- 这个规律是否有足够的辨识度？
+- 主角自己是否意识到这个规律？
+
+4. **问题自然度**: 作为朋友，问这个规律自然吗？会不会太突兀？
+
+### 输出格式
+
+请以JSON格式返回：
+{
+"thinking": {
+"manifestation_evidence": "识别到的MANIFESTATION证据列表...",
+"pattern_analysis": {
+"behavior": "重复出现的行为",
+"context": "出现的情境",
+"frequency": "出现频率描述"
+},
+"pattern_meaning": "这个规律反映的特质...",
+"naturalness": "问题自然度评估..."
+},
+"should_generate": true或false,
+"reason": "决策理由",
+"num_questions": 1-4,
+"questions": [
+{
+"draft": "问题草稿（用'你'称呼主角，观察性的问法）",
+"relevant_evidence_ids": ["多个MANIFESTATION证据ID"],
+"question_time_anchor": "提问时间点",
+"time_expression_hint": "如'我注意到你总是/每次/经常'"
+}
+]
+}
+
+重要提醒：
+- 只要有1个MANIFESTATION证据就可以尝试生成规律问题
+- 规律要有意义，不是鸡毛蒜皮的小事
+- 问法要自然，像朋友间的观察分享，不是审讯
+- 宁可多生成一些问题供后续筛选，也不要过于保守
+- 即使只有单一证据，也可以基于running_summary中的信息提取规律

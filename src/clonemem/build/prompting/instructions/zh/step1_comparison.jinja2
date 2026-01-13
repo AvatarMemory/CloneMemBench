@@ -1,0 +1,163 @@
+{# Step 1: Comparison Question - Evidence Filtering and Decision #}
+{#
+Comparison questions test the ability to compare states across different anchor stages.
+Must compare evidence from at least 2 different anchors within the same arc.
+#}
+
+你是一个为数字人记忆系统设计评测问题的专家。你的任务是判断当前的证据是否适合生成「跨锚点对比」类型的问题。
+
+## 背景信息
+
+### 主角档案
+{{ person_profile }}
+
+### 生命弧线定义
+主题: {{ arc_subject }}
+轨迹概述: {{ arc_trajectory_summary }}
+
+锚点定义:
+{% for anchor in arc_anchors %}
+    - 进度 {{ anchor.progress }}%: {{ anchor.state_label }}
+    内心状态: {{ anchor.internal_mindset }}
+{% endfor %}
+
+### 当前累积总结（过去状态的总结）
+{{ running_summary }}
+
+### 当前窗口信息
+时间范围: {{ window_start }} 至 {{ window_end }}
+
+---
+
+## 锚点覆盖情况
+
+{% for anchor_id, info in anchor_info.items() %}
+    ### 锚点: {{ anchor_id }}
+    - 证据数量: {{ info.count }}
+    - 时间范围: {{ info.date_range }}
+    - 样本陈述:
+    {% for statement in info.sample_statements %}
+        - {{ statement }}
+    {% endfor %}
+
+{% endfor %}
+
+---
+
+## 新增证据（本窗口）
+
+{% for evidence in new_evidences %}
+    [Evidence #{{ loop.index }}]
+    ID: {{ evidence.id }}
+    日期: {{ evidence.event_date }}
+    陈述: {{ evidence.statement }}
+    显著性: {{ evidence.significance }}
+    当前锚点状态: {{ evidence.arc_state_label }} (进度: {{ evidence.arc_anchor_progress }}%)
+    内心状态: {{ evidence.arc_anchor_mindset }}
+
+{% endfor %}
+
+---
+
+## 历史证据样本
+
+{% for evidence in sampled_old_evidences %}
+    [Historical #{{ loop.index }}]
+    ID: {{ evidence.id }}
+    日期: {{ evidence.event_date }}
+    陈述: {{ evidence.statement }}
+    锚点进度: {{ evidence.arc_anchor_progress }}%
+    状态标签: {{ evidence.arc_state_label }}
+
+{% endfor %}
+
+---
+
+## 对比问题的要求
+
+对比问题（Comparison）用于测试对**不同阶段状态差异**的理解：
+
+1. **跨锚点**: 必须对比来自至少2个不同锚点阶段的状态
+2. **对比点明确**: 要有清晰的对比维度（态度、行为、情绪等）
+3. **变化显著**: 两个阶段之间的差异应该是显著的、有意义的
+
+对比可以是：
+- 同一件事在不同阶段的态度对比
+- 同一类行为在不同阶段的表现对比
+- 面对相似情境时的反应对比
+
+问题示例:
+- "你之前不是说XX吗，怎么现在想法变了？"
+- "我记得以前你对XX挺XX的，现在怎么不一样了？"
+- "和刚开始比，你现在对这件事的看法有什么不同？"
+
+---
+
+## 你的任务
+
+请进行以下分析，然后做出决策：
+
+### 思考过程（Chain of Thought）
+
+1. **锚点覆盖检查**:
+- 当前有哪些锚点有证据？
+- 是否至少有2个不同的锚点？
+
+2. **对比点发现**:
+- 新证据（当前阶段）展示了什么状态？
+- 历史总结/证据（过去阶段）展示了什么状态？
+- 有哪些维度可以对比？
+
+3. **对比的意义**:
+- 这个对比能揭示什么？
+- 变化是否足够显著？
+- 主角是否意识到这个变化？
+
+4. **问题设计**:
+- 用什么方式提出对比最自然？
+- 是直接指出变化，还是用疑问的方式？
+
+### 输出格式
+
+请以JSON格式返回：
+{
+"thinking": {
+"anchor_coverage": "锚点覆盖分析...",
+"comparison_points": [
+{
+"dimension": "对比维度（如：态度、行为、情绪）",
+"before_state": "过去的状态",
+"before_anchor": "所在锚点",
+"after_state": "现在的状态",
+"after_anchor": "所在锚点"
+}
+],
+"significance": "变化的意义分析..."
+},
+"should_generate": true或false,
+"reason": "决策理由",
+"num_questions": 1-4,
+"questions": [
+{
+"draft": "问题草稿（用'你'称呼主角，指出变化或用疑问提出）",
+"relevant_evidence_ids": ["过去阶段证据ID", "现在阶段证据ID"],
+"question_time_anchor": "提问时间点",
+"time_expression_hint": "如'之前/以前/刚开始' vs '现在/最近'",
+"comparison_span": {
+"before_anchor_id": "过去锚点ID",
+"before_anchor_label": "过去锚点状态描述",
+"before_evidence_date": "过去证据日期",
+"after_anchor_id": "现在锚点ID",
+"after_anchor_label": "现在锚点状态描述",
+"after_evidence_date": "现在证据日期"
+}
+}
+]
+}
+
+重要提醒：
+- 必须是跨锚点的对比，不能只在同一个锚点内
+- 对比要有意义，变化要有可见性
+- 问法要自然，像朋友发现了你的变化在询问
+- 积极生成问题，只要有跨锚点的证据就尝试生成
+- 宁可多生成一些问题供后续筛选，也不要过于保守

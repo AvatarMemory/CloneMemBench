@@ -1,0 +1,14 @@
+{% for arc in active_arcs %}
+    ## Arc: {{ arc.subject }} [id={{ arc.arc_id }}]
+
+    **当前锚点状态：**
+    - 进展阶段: {{ arc.current_anchor.progress }}
+    - 状态标签: {{ arc.current_anchor.state_label }}
+    - 内在心态: {{ arc.current_anchor.internal_mindset }}
+    - 推进触发条件: {{ arc.current_anchor.trigger_logic }}
+    - 证据指引: {{ arc.current_anchor.evidence_guide }}
+
+    **在本事件中的具体表现：**
+    {{ arc.specific_manifestation }}
+
+{% endfor %}

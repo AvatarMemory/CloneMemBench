@@ -1,0 +1,348 @@
+{
+  "model_info": {
+    "generation_model": "google/gemini-3-flash-preview",
+    "validation_model": "openai/gpt-4o-mini",
+    "same_model": false
+  },
+  "summary": {
+    "total": 12,
+    "no_context_accuracy": 0.08333333333333333,
+    "with_context_accuracy": 0.8333333333333334,
+    "delta": 0.75,
+    "good_count": 9,
+    "good_ratio": 0.75
+  },
+  "categories": {
+    "GOOD (需要context才能答对)": 9,
+    "TOO_EASY (无context也能答对)": 1,
+    "HARD (有context也答不对)": 2,
+    "BROKEN (有context反而答错)": 0
+  },
+  "by_question_type": {
+    "counterfactual": {
+      "total": 2,
+      "good_ratio": 1.0,
+      "GOOD": 2,
+      "TOO_EASY": 0,
+      "HARD": 0,
+      "BROKEN": 0
+    },
+    "causal": {
+      "total": 4,
+      "good_ratio": 1.0,
+      "GOOD": 4,
+      "TOO_EASY": 0,
+      "HARD": 0,
+      "BROKEN": 0
+    },
+    "pattern": {
+      "total": 2,
+      "good_ratio": 1.0,
+      "GOOD": 2,
+      "TOO_EASY": 0,
+      "HARD": 0,
+      "BROKEN": 0
+    },
+    "comparison": {
+      "total": 2,
+      "good_ratio": 0.5,
+      "GOOD": 1,
+      "TOO_EASY": 0,
+      "HARD": 1,
+      "BROKEN": 0
+    },
+    "unanswerable": {
+      "total": 1,
+      "good_ratio": 0.0,
+      "GOOD": 0,
+      "TOO_EASY": 0,
+      "HARD": 1,
+      "BROKEN": 0
+    },
+    "inference": {
+      "total": 1,
+      "good_ratio": 0.0,
+      "GOOD": 0,
+      "TOO_EASY": 1,
+      "HARD": 0,
+      "BROKEN": 0
+    }
+  },
+  "by_dimension": {
+    "opinion": {
+      "total": 4,
+      "good_ratio": 1.0,
+      "GOOD": 4,
+      "TOO_EASY": 0,
+      "HARD": 0,
+      "BROKEN": 0
+    },
+    "experience": {
+      "total": 5,
+      "good_ratio": 0.4,
+      "GOOD": 2,
+      "TOO_EASY": 1,
+      "HARD": 2,
+      "BROKEN": 0
+    },
+    "emotion": {
+      "total": 3,
+      "good_ratio": 1.0,
+      "GOOD": 3,
+      "TOO_EASY": 0,
+      "HARD": 0,
+      "BROKEN": 0
+    }
+  },
+  "ids": {
+    "good": [
+      "b1f08fb1-275c-4e43-9187-951e9b66239c",
+      "86762cdf-f052-41d7-ae75-1649b9bec996",
+      "ac4dc33b-b1b8-4ee7-94f6-39a1fcee0020",
+      "2f7a66e2-f8ad-4647-98a9-04635edb2a87",
+      "7725721b-c9fe-4920-90f7-dff277557b29",
+      "f370f62f-d1cd-46dc-999d-ff8ffa5f385a",
+      "313f663b-e58c-4c93-bbaf-347e2ebe75e2",
+      "22147855-8210-42d2-9b4c-df31149f4fbe",
+      "4dfef04d-d7bb-4ba3-b301-4972d48f83f0"
+    ],
+    "too_easy": [
+      "96994e8a-74db-48a7-ade8-a2d0f69aa938"
+    ],
+    "hard": [
+      "1b3ddbbc-36d7-47e5-b2bd-7b5ff8db0268",
+      "41eba405-0652-4fdc-8aa2-5d258d93dbe3"
+    ],
+    "broken": []
+  },
+  "details": [
+    {
+      "mcq_id": "b1f08fb1-275c-4e43-9187-951e9b66239c",
+      "question_type": "counterfactual",
+      "dimension": "opinion",
+      "correct_answer": "B",
+      "no_context": {
+        "predicted": "A",
+        "correct": false,
+        "confidence": "high",
+        "reasoning": "老李的描述表明，如果没有坦白，他可能会选择继续伪装，导致关系疏离，而坦白后则促进了彼此理解和关系的改善。"
+      },
+      "with_context": {
+        "predicted": "B",
+        "correct": true,
+        "confidence": "high",
+        "reasoning": "老李在坦白时表达了内心的恐惧和孤独，若未能说出这些，关系可能会变得疏离，继续维持表面的坚强，无法得到真正的理解和支持。王芳的拥抱和理解是他关系重生的关键。"
+      },
+      "diagnosis": "GOOD"
+    },
+    {
+      "mcq_id": "86762cdf-f052-41d7-ae75-1649b9bec996",
+      "question_type": "counterfactual",
+      "dimension": "opinion",
+      "correct_answer": "C",
+      "no_context": {
+        "predicted": "A",
+        "correct": false,
+        "confidence": "high",
+        "reasoning": "选项A强调了通过共同经历（爬山）打破了父子之间的隔阂，使得双方能够更真实地交流，表明如果没有这样的经历，关系可能会继续僵持。"
+      },
+      "with_context": {
+        "predicted": "C",
+        "correct": true,
+        "confidence": "high",
+        "reasoning": "李浩如果没有看到父亲的脆弱和真实情感，可能会继续认为父亲只在乎成绩，导致他们之间的沟通和理解无法建立。"
+      },
+      "diagnosis": "GOOD"
+    },
+    {
+      "mcq_id": "ac4dc33b-b1b8-4ee7-94f6-39a1fcee0020",
+      "question_type": "causal",
+      "dimension": "experience",
+      "correct_answer": "B",
+      "no_context": {
+        "predicted": "A",
+        "correct": false,
+        "confidence": "high",
+        "reasoning": "选项A描述了晓明通过与儿子共同活动和倾听，建立了更深的信任感，体现了父子关系的转变，符合问题中提到的态度变化。"
+      },
+      "with_context": {
+        "predicted": "B",
+        "correct": true,
+        "confidence": "high",
+        "reasoning": "晓明在道歉时意识到自己之前的行为是出于焦虑，而王芳的支持让他明白给孩子安全感比施加压力更重要，这与他对李浩态度的转变直接相关。"
+      },
+      "diagnosis": "GOOD"
+    },
+    {
+      "mcq_id": "2f7a66e2-f8ad-4647-98a9-04635edb2a87",
+      "question_type": "causal",
+      "dimension": "opinion",
+      "correct_answer": "D",
+      "no_context": {
+        "predicted": "A",
+        "correct": false,
+        "confidence": "high",
+        "reasoning": "选项A提到的对家庭责任的反思和对依赖关系的重新认识，符合对旧结婚照触动的深层次理解，强调了情感的交流和支持的重要性。"
+      },
+      "with_context": {
+        "predicted": "D",
+        "correct": true,
+        "confidence": "high",
+        "reasoning": "那张旧结婚照让你触动，是因为它代表了你们曾经的美好和现在的落差感，唤起了你对生活的反思和对未来的恐惧，促使你意识到需要改变现状。"
+      },
+      "diagnosis": "GOOD"
+    },
+    {
+      "mcq_id": "7725721b-c9fe-4920-90f7-dff277557b29",
+      "question_type": "pattern",
+      "dimension": "emotion",
+      "correct_answer": "D",
+      "no_context": {
+        "predicted": "A",
+        "correct": false,
+        "confidence": "high",
+        "reasoning": "选项A详细描述了因工作压力导致的情绪崩溃，以及为了保护家人而选择隔离自己的原因，符合问题的核心。"
+      },
+      "with_context": {
+        "predicted": "D",
+        "correct": true,
+        "confidence": "high",
+        "reasoning": "根据背景信息，晓明在面对家庭矛盾时选择躲避，反映了他内心的压力和对情绪的控制困难，尤其是在对浩浩发火后感到内疚，推开王芳的反应也表明他在逃避沟通。"
+      },
+      "diagnosis": "GOOD"
+    },
+    {
+      "mcq_id": "f370f62f-d1cd-46dc-999d-ff8ffa5f385a",
+      "question_type": "comparison",
+      "dimension": "experience",
+      "correct_answer": "B",
+      "no_context": {
+        "predicted": "A",
+        "correct": false,
+        "confidence": "high",
+        "reasoning": "选项A详细描述了老李看到浩浩日记后反思自己的行为，并主动道歉，符合题干中提到的他对浩浩的态度变化。"
+      },
+      "with_context": {
+        "predicted": "B",
+        "correct": true,
+        "confidence": "high",
+        "reasoning": "老李在对浩浩发火后感到内疚，意识到自己的压力转嫁给了孩子，并通过深谈表达了对浩浩的支持和理解，这与选项B的内容一致。"
+      },
+      "diagnosis": "GOOD"
+    },
+    {
+      "mcq_id": "1b3ddbbc-36d7-47e5-b2bd-7b5ff8db0268",
+      "question_type": "comparison",
+      "dimension": "experience",
+      "correct_answer": "C",
+      "no_context": {
+        "predicted": "A",
+        "correct": false,
+        "confidence": "high",
+        "reasoning": "选项A提到老李住院的冲击让他意识到自己的脆弱和对王芳的责任感，促使他愿意主动沟通，这与问题中的转变相符。"
+      },
+      "with_context": {
+        "predicted": "A",
+        "correct": false,
+        "confidence": "high",
+        "reasoning": "提到老李住院的冲击让他意识到自己不能再独自承受压力，想让王芳参与到自己的生活中来，这与他最近愿意坦诚沟通的转变相符。"
+      },
+      "diagnosis": "HARD"
+    },
+    {
+      "mcq_id": "41eba405-0652-4fdc-8aa2-5d258d93dbe3",
+      "question_type": "unanswerable",
+      "dimension": "experience",
+      "correct_answer": "E",
+      "no_context": {
+        "predicted": "A",
+        "correct": false,
+        "confidence": "high",
+        "reasoning": "选项A提供了具体的金额和用途，显示出双方已经达成初步共识，符合题目中提到的共同承担养老问题的情况。"
+      },
+      "with_context": {
+        "predicted": "B",
+        "correct": false,
+        "confidence": "high",
+        "reasoning": "王芳提到老人身体还算硬朗，建议先存钱以备不时之需，符合设立共同养老储备账户的想法。"
+      },
+      "diagnosis": "HARD"
+    },
+    {
+      "mcq_id": "313f663b-e58c-4c93-bbaf-347e2ebe75e2",
+      "question_type": "causal",
+      "dimension": "emotion",
+      "correct_answer": "B",
+      "no_context": {
+        "predicted": "A",
+        "correct": false,
+        "confidence": "high",
+        "reasoning": "选项A描述了咨询师的话触动了内心防线，并且提供了具体的焦虑分析和应对策略，显示出明显的情感释放和积极的变化。"
+      },
+      "with_context": {
+        "predicted": "B",
+        "correct": true,
+        "confidence": "high",
+        "reasoning": "咨询师说的‘你经历了很多，能够坚持到现在已经很不容易了’直接触动了我，让我意识到自己的努力和坚持是值得肯定的，这与我对焦虑的看法有了新的理解。"
+      },
+      "diagnosis": "GOOD"
+    },
+    {
+      "mcq_id": "22147855-8210-42d2-9b4c-df31149f4fbe",
+      "question_type": "causal",
+      "dimension": "opinion",
+      "correct_answer": "D",
+      "no_context": {
+        "predicted": "A",
+        "correct": false,
+        "confidence": "high",
+        "reasoning": "选项A强调了与朋友交流后对成功与失败的重新认识，特别是看到他人的脆弱使得自己能够坦诚面对害怕失败的心态，这种共鸣感是心态转变的重要因素。"
+      },
+      "with_context": {
+        "predicted": "D",
+        "correct": true,
+        "confidence": "high",
+        "reasoning": "咨询师的话让你意识到自己的焦虑是大脑的保护反应，这种理解减轻了你的羞耻感，使你能够坦诚地表达对失败的恐惧。"
+      },
+      "diagnosis": "GOOD"
+    },
+    {
+      "mcq_id": "4dfef04d-d7bb-4ba3-b301-4972d48f83f0",
+      "question_type": "pattern",
+      "dimension": "emotion",
+      "correct_answer": "C",
+      "no_context": {
+        "predicted": "A",
+        "correct": false,
+        "confidence": "high",
+        "reasoning": "选项A表达了通过运动和消费来建立心理锚点的想法，符合对掌控感的追求和应对中年危机的紧迫感。"
+      },
+      "with_context": {
+        "predicted": "C",
+        "correct": true,
+        "confidence": "high",
+        "reasoning": "老李在凌晨醒来时感到心慌，虽然他试图通过购买保健品和运动来获得掌控感，但内心深处明白这些行为只是对失控感的挣扎，而非真正的解决方案。"
+      },
+      "diagnosis": "GOOD"
+    },
+    {
+      "mcq_id": "96994e8a-74db-48a7-ade8-a2d0f69aa938",
+      "question_type": "inference",
+      "dimension": "experience",
+      "correct_answer": "A",
+      "no_context": {
+        "predicted": "A",
+        "correct": true,
+        "confidence": "high",
+        "reasoning": "这个选项强调了尝试的重要性和面对不完美的勇气，能够有效鼓励朋友走出舒适区，克服对失败的恐惧。"
+      },
+      "with_context": {
+        "predicted": "A",
+        "correct": true,
+        "confidence": "high",
+        "reasoning": "选项A直接引用了我在日记中经历的转变，强调了‘试试看’的价值和面对失败的勇气，能够有效地鼓励朋友走出舒适区。"
+      },
+      "diagnosis": "TOO_EASY"
+    }
+  ]
+}

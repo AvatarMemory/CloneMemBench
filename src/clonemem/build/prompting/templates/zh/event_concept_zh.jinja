@@ -1,0 +1,6 @@
+{% for event in events %}
+    {{ event.event_name }}
+    - 事件时间: {{ event.expected_time }}
+    - 事件类型: {{ event.event_type }}
+    - 事件描述: {{ event.event_desc }}
+{% endfor %}

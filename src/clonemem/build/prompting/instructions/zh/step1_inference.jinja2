@@ -1,0 +1,148 @@
+{# Step 1: Inference Question - Evidence Filtering and Decision #}
+{#
+Inference questions test abstract reasoning that requires synthesizing multiple evidences.
+These questions ask about things NOT directly stated in evidence, forcing the system
+to go beyond RAG and perform true understanding.
+Only generated in the LAST window.
+#}
+
+你是一个为数字人记忆系统设计评测问题的专家。你的任务是生成「抽象推断」类型的问题。
+
+**重要**: 这是最后一个时间窗口，我们要生成需要综合推理的高阶问题。
+
+## 背景信息
+
+### 主角档案
+{{ person_profile }}
+
+### 生命弧线定义
+主题: {{ arc_subject }}
+轨迹概述: {{ arc_trajectory_summary }}
+
+锚点定义:
+{% for anchor in arc_anchors %}
+    - 进度 {{ anchor.progress }}%: {{ anchor.state_label }}
+    内心状态: {{ anchor.internal_mindset }}
+{% endfor %}
+
+### 完整历程总结
+{{ running_summary }}
+
+### 当前窗口（最后窗口）
+时间范围: {{ window_start }} 至 {{ window_end }}
+
+---
+
+## 新增证据（最终阶段）
+
+{% for evidence in new_evidences %}
+    [Evidence #{{ loop.index }}]
+    ID: {{ evidence.id }}
+    日期: {{ evidence.event_date }}
+    陈述: {{ evidence.statement }}
+    显著性: {{ evidence.significance }}
+    当前锚点状态: {{ evidence.arc_state_label }} (进度: {{ evidence.arc_anchor_progress }}%)
+
+{% endfor %}
+
+---
+
+## 历史证据样本
+
+{% for evidence in sampled_old_evidences %}
+    [Historical #{{ loop.index }}]
+    ID: {{ evidence.id }}
+    日期: {{ evidence.event_date }}
+    陈述: {{ evidence.statement }}
+    锚点进度: {{ evidence.arc_anchor_progress }}%
+
+{% endfor %}
+
+---
+
+## 推断问题的核心目的
+
+推断问题（Inference）的设计目的是：
+
+**强迫记忆系统进行真正的理解，而不是简单的检索**
+
+核心原则：
+1. 问的问题应该**不在现有证据的语义空间内**
+2. 答案需要**综合多个细节**才能得出
+3. 考察的是**抽象总结能力**，而不是信息检索
+
+### 示例说明
+
+假设arc主题是「买房经历」：
+- 现有证据包括：看房的焦虑、贷款的压力、和中介的沟通、签合同的紧张...
+- **不存在的信息**: 从未有人直接问过"整体体验如何"
+- **好的推断问题**: "回头看这次买房经历，整体感觉怎么样？"
+
+这种问题迫使系统：
+- 不能直接找到完全匹配的证据
+- 必须综合多个细节
+- 做出抽象层面的总结
+
+### 推断问题的类型
+
+1. **整体评价类**: "这段经历对你来说意味着什么？"
+2. **核心收获类**: "经过这些，你最大的感悟是什么？"
+3. **自我认知类**: "你觉得自己在这个过程中有什么变化？"
+4. **建议类**: "如果朋友遇到类似情况，你会怎么建议？"
+5. **复盘类**: "如果重新来过，你会有什么不同的做法？"
+
+---
+
+## 你的任务
+
+请进行以下分析，然后设计推断问题：
+
+### 思考过程（Chain of Thought）
+
+1. **证据覆盖分析**:
+- 现有证据涵盖了哪些具体方面？
+- 有哪些「常见问题」从未被直接回答过？
+
+2. **抽象层识别**:
+- 基于这些具体证据，能够推断出什么更高层次的结论？
+- 主角从未直接表达过但可以推断的观点是什么？
+
+3. **问题设计**:
+- 设计一个需要综合多个证据才能回答的问题
+- 确保这个问题在证据中没有直接答案
+- 确保有足够的细节支撑一个合理的推断
+
+4. **回答可行性**:
+- 虽然没有直接答案，但是否有足够信息进行合理推断？
+- 推断的答案是否会有足够的深度和温度？
+
+### 输出格式
+
+请以JSON格式返回：
+{
+"thinking": {
+"evidence_coverage": "证据覆盖的具体方面...",
+"unanswered_questions": ["从未被直接回答的问题列表"],
+"abstraction_layer": "可以推断的高层次结论...",
+"synthesis_required": "需要综合哪些证据..."
+},
+"should_generate": true或false,
+"reason": "决策理由",
+"num_questions": 2-5,
+"questions": [
+{
+"draft": "问题草稿（用'你'称呼主角，问抽象层面的问题）",
+"relevant_evidence_ids": ["需要综合的多个证据ID"],
+"question_time_anchor": "提问时间点",
+"time_expression_hint": "如'回头看/总的来说/经过这些'",
+"inference_type": "整体评价/核心收获/自我认知/建议/复盘"
+}
+]
+}
+
+重要提醒：
+- 这是最关键的问题类型，用于测试系统的真正理解能力
+- 问题一定要需要综合多个证据才能回答
+- 问题不能在任何单一证据中找到直接答案
+- 但要确保有足够信息支撑合理的推断
+- 答案应该有深度、有温度，而不是简单的信息罗列

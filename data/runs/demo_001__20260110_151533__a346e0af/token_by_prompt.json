@@ -1,0 +1,57 @@
+{
+  "PersonGenerator:person_profile": {
+    "input_tokens": 1459,
+    "completion_tokens": 2006,
+    "total_tokens": 3465
+  },
+  "SocialRelationExtractor:social_rel_extractor": {
+    "input_tokens": 3727,
+    "completion_tokens": 2398,
+    "total_tokens": 6125
+  },
+  "PredefinedEventSelector:predefined_event_gen": {
+    "input_tokens": 6187,
+    "completion_tokens": 795,
+    "total_tokens": 6982
+  },
+  "FreeEventGenerator:free_event_gen": {
+    "input_tokens": 5634,
+    "completion_tokens": 491,
+    "total_tokens": 6125
+  },
+  "LifeArcGenerator:life_arc": {
+    "input_tokens": 6601,
+    "completion_tokens": 6674,
+    "total_tokens": 13275
+  },
+  "MajorEventGenerator:major_event": {
+    "input_tokens": 14411,
+    "completion_tokens": 15991,
+    "total_tokens": 30402
+  },
+  "PhaseGenerator:phase_state_init": {
+    "input_tokens": 68680,
+    "completion_tokens": 9442,
+    "total_tokens": 78122
+  },
+  "PhaseGenerator:phase": {
+    "input_tokens": 77997,
+    "completion_tokens": 70937,
+    "total_tokens": 148934
+  },
+  "DetailEventGenerator:detail_event": {
+    "input_tokens": 354996,
+    "completion_tokens": 119961,
+    "total_tokens": 474957
+  },
+  "MediaGenerator:media_decision": {
+    "input_tokens": 1506089,
+    "completion_tokens": 489089,
+    "total_tokens": 1995178
+  },
+  "MediaGenerator:media_gen": {
+    "input_tokens": 5517568,
+    "completion_tokens": 295513,
+    "total_tokens": 5813081
+  }
+}

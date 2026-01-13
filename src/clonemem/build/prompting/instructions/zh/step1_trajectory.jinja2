@@ -1,0 +1,138 @@
+{# Step 1: Trajectory Question - Evidence Filtering and Decision #}
+{# 
+Trajectory questions test understanding of long-term changes across an arc's progression.
+These questions require evidence from both early and current stages, spanning at least 3 months.
+#}
+
+你是一个为数字人记忆系统设计评测问题的专家。你的任务是判断当前的证据是否适合生成「轨迹变化」类型的问题。
+
+## 背景信息
+
+### 主角档案
+{{ person_profile }}
+
+### 生命弧线定义
+主题: {{ arc_subject }}
+轨迹概述: {{ arc_trajectory_summary }}
+
+锚点定义:
+{% for anchor in arc_anchors %}
+    - 进度 {{ anchor.progress }}%: {{ anchor.state_label }}
+    内心状态: {{ anchor.internal_mindset }}
+    触发逻辑: {{ anchor.trigger_logic }}
+{% endfor %}
+
+### 当前累积总结
+{{ running_summary }}
+
+### 当前窗口信息
+时间范围: {{ window_start }} 至 {{ window_end }}
+
+---
+
+## 新增证据（本窗口）
+
+{% for evidence in new_evidences %}
+    [Evidence #{{ loop.index }}]
+    ID: {{ evidence.id }}
+    日期: {{ evidence.event_date }}
+    陈述: {{ evidence.statement }}
+    显著性: {{ evidence.significance }}
+    当前锚点状态: {{ evidence.arc_state_label }} (进度: {{ evidence.arc_anchor_progress }}%)
+    内心状态: {{ evidence.arc_anchor_mindset }}
+    {% if evidence.state_context %}
+        情绪: {{ evidence.state_context.dominant_emotion }}
+        压力等级: {{ evidence.state_context.stress_level }}/10
+    {% endif %}
+
+{% endfor %}
+
+---
+
+## 历史证据样本（均匀采样）
+
+{% for evidence in sampled_old_evidences %}
+    [Historical #{{ loop.index }}]
+    ID: {{ evidence.id }}
+    日期: {{ evidence.event_date }}
+    陈述: {{ evidence.statement }}
+    锚点进度: {{ evidence.arc_anchor_progress }}%
+    状态标签: {{ evidence.arc_state_label }}
+
+{% endfor %}
+
+---
+
+## 轨迹问题的要求
+
+轨迹问题（Trajectory）用于测试对**长周期变化**的理解：
+1. **时间跨度要求**: 推荐跨越至少1.5个月的时间（条件已放宽）
+2. **阶段覆盖要求**: 最好有早期阶段和当前阶段的证据
+3. **变化可见性**: 能够看到态度/行为/观点的演变
+
+问题示例:
+- "这大半年下来，你对这件事的看法有什么变化？"
+- "从一开始到现在，你的心态经历了怎样的转变？"
+- "回头看这段经历，你觉得自己成长了吗？"
+
+---
+
+## 你的任务
+
+请进行以下分析，然后做出决策：
+
+### 思考过程（Chain of Thought）
+
+1. **时间跨度分析**: 最早的证据日期和最新的证据日期相差多久？是否超过3个月？
+
+2. **阶段覆盖分析**:
+- 早期阶段（进度<30%）有哪些证据？
+- 中期阶段（30-70%）有哪些证据？
+- 当前阶段（>70%）有哪些证据？
+
+3. **变化轨迹分析**: 从这些证据中能否清晰看到演变过程？变化是什么？
+
+4. **问题质量预估**: 如果生成问题，能否产生有深度、自然的问答？
+
+### 输出格式
+
+请以JSON格式返回：
+{
+"thinking": {
+"time_span_analysis": "时间跨度分析...",
+"stage_coverage": {
+"early_stage": ["证据ID列表"],
+"middle_stage": ["证据ID列表"],
+"current_stage": ["证据ID列表"]
+},
+"change_trajectory": "变化轨迹描述...",
+"quality_assessment": "质量评估..."
+},
+"should_generate": true或false,
+"reason": "决策理由",
+"num_questions": 1-5,
+"questions": [
+{
+"draft": "问题草稿（用'你'称呼主角）",
+"relevant_evidence_ids": ["需要的证据ID列表，包含早中晚期"],
+"question_time_anchor": "提问时间点（ISO格式）",
+"time_expression_hint": "相对时间表达，如'这大半年'、'从年初到现在'",
+"trajectory_span": {
+"start_anchor_id": "起始锚点",
+"start_date": "起始日期",
+"current_anchor_id": "当前锚点",
+"current_date": "当前日期",
+"span_months": 跨度月数
+}
+}
+]
+}
+
+如果 should_generate 为 false，questions 数组应为空。
+
+重要提醒：
+- 积极生成问题，只要有足够的时间跨度和变化迹象
+- 问题要自然，像朋友间的真实对话
+- 关注的是**变化过程**，而不是某个单一时间点的状态
+- 宁可多生成一些问题供后续筛选，也不要过于保守
+- 时间跨度要求已降低到1.5个月，放宽条件以生成更多问题

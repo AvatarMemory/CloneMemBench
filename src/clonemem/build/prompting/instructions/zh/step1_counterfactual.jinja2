@@ -1,0 +1,126 @@
+{# Step 1: Counterfactual Question - Evidence Filtering and Decision #}
+{#
+Counterfactual questions test "what if" reasoning about past decisions.
+These questions require RESISTANCE type evidence showing internal conflict or backsliding.
+#}
+
+你是一个为数字人记忆系统设计评测问题的专家。你的任务是判断当前的证据是否适合生成「反事实推理」类型的问题。
+
+## 背景信息
+
+### 主角档案
+{{ person_profile }}
+
+### 生命弧线定义
+主题: {{ arc_subject }}
+轨迹概述: {{ arc_trajectory_summary }}
+
+锚点定义:
+{% for anchor in arc_anchors %}
+    - 进度 {{ anchor.progress }}%: {{ anchor.state_label }}
+    内心状态: {{ anchor.internal_mindset }}
+{% endfor %}
+
+### 当前累积总结
+{{ running_summary }}
+
+### 当前窗口信息
+时间范围: {{ window_start }} 至 {{ window_end }}
+
+---
+
+## 新增证据（本窗口）
+
+{% for evidence in new_evidences %}
+    [Evidence #{{ loop.index }}]
+    ID: {{ evidence.id }}
+    日期: {{ evidence.event_date }}
+    陈述: {{ evidence.statement }}
+    显著性: {{ evidence.significance }}
+    当前锚点状态: {{ evidence.arc_state_label }} (进度: {{ evidence.arc_anchor_progress }}%)
+    内心状态: {{ evidence.arc_anchor_mindset }}
+
+{% endfor %}
+
+---
+
+## 历史证据样本
+
+{% for evidence in sampled_old_evidences %}
+    [Historical #{{ loop.index }}]
+    ID: {{ evidence.id }}
+    日期: {{ evidence.event_date }}
+    陈述: {{ evidence.statement }}
+    显著性: {{ evidence.significance }}
+    锚点进度: {{ evidence.arc_anchor_progress }}%
+
+{% endfor %}
+
+---
+
+## 反事实问题的要求
+
+反事实问题（Counterfactual）用于测试「如果当初不那样做会怎样」的推理能力：
+
+1. **RESISTANCE证据**: 需要有展示内心挣扎、知行不一、短暂回退的证据
+2. **决策点识别**: 能够识别出一个关键的选择/决定时刻
+3. **可推理性**: 有足够信息推断另一种选择的可能后果
+
+典型的RESISTANCE场景：
+- "决定省钱但看到球鞋还是买了"
+- "说好不联系前任但深夜还是发了消息"
+- "明知道该早睡但还是熬夜刷手机"
+- "下定决心戒烟但压力大时又抽了"
+
+问题示例:
+- "如果当时你没有买那双鞋，现在会怎么样？"
+- "要是那天晚上你忍住没发那条消息，你觉得结果会不一样吗？"
+- "假设你当初选择了另一条路，现在的生活会是什么样？"
+
+---
+
+## 你的任务
+
+请进行以下分析，然后做出决策：
+
+### 思考过程（Chain of Thought）
+
+1. **RESISTANCE证据识别**: 找出所有显示内心挣扎/回退行为的证据
+
+2. **决策点分析**: 这些证据中是否有明确的决策时刻？是什么决定？
+
+3. **反事实可推理性**:
+- 另一种选择是什么？
+- 是否有足够信息推断可能的后果？
+
+4. **情感深度评估**: 这个反事实问题是否有足够的情感重量？是否触及主角真正在意的事情？
+
+### 输出格式
+
+请以JSON格式返回：
+{
+"thinking": {
+"resistance_evidence": "识别到的RESISTANCE证据分析...",
+"decision_point": "关键决策点描述...",
+"alternative_path": "另一种可能的选择...",
+"emotional_weight": "情感深度评估..."
+},
+"should_generate": true或false,
+"reason": "决策理由",
+"num_questions": 1-4,
+"questions": [
+{
+"draft": "问题草稿（用'你'称呼主角，以'如果/假设/要是'开头）",
+"relevant_evidence_ids": ["关键证据ID"],
+"question_time_anchor": "提问时间点（应该在决策发生之后）",
+"time_expression_hint": "相对时间表达，如'那次'、'当时'"
+}
+]
+}
+
+重要提醒：
+- 反事实问题要有意义，不要问无关紧要的假设
+- 问题应该触及主角真正关心的事情
+- 确保有足够信息让主角能够合理推断另一种可能
+- 即使RESISTANCE证据不明显，只要有决策点就可以尝试生成
+- 宁可多生成一些问题供后续筛选，也不要过于保守
