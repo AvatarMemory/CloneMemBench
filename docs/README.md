@@ -17,6 +17,11 @@
 
 ---
 
+## 🎉 News
+
+- **2026.04.06**  Our [**CloneMem**](https://arxiv.org/abs/2601.07023) is accepted by ACL 2026 Main Conference!
+  
+
 ## 📖 Overview
 
 **CloneMem** is a comprehensive benchmark for evaluating long-term memory capabilities of AI Clones. Unlike existing memory benchmarks that primarily rely on user–agent conversational histories, CloneMem tests whether an AI Clone can integrate **non-conversational digital traces** drawn from everyday life and use them to consistently track an individual's **experiences**, **emotional changes**, and **evolving opinions** over time.
